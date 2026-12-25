@@ -6,7 +6,7 @@ Written by [Devanshu Chicholikar](https://www.devanshuchicholikar.com).
 
 ## Results, with their conditions
 
-**94% average Hit@1 across 14 open-source codebases** (Python, JavaScript/TypeScript, Java, Go; 9,941 functions; 665 queries). The full system fuses BM25, code embeddings and summary embeddings with reciprocal rank fusion, then reranks the top 10 with Voyage `rerank-2`. Without the reranker the same pipeline averages 78%. The 94% is an unweighted average of the per-codebase scores (93.9%). Source: the Day 6 scoreboard in [`RESEARCH_LOG.md`](RESEARCH_LOG.md). The evaluation script printed these scores to the console and they were recorded in the log; the console output itself was not saved, so there is no separate results file for this table. The inputs are committed, so it can be re-run (see below).
+**94% average Hit@1 across 14 open-source codebases** (Python, JavaScript/TypeScript, Java, Go; 9,941 functions; 665 queries, mostly built from function names). The full system fuses BM25, code embeddings and summary embeddings with reciprocal rank fusion, then reranks the top 10 with Voyage `rerank-2`. Without the reranker the same pipeline averages 78%. The 94% is an unweighted average of the per-codebase scores (93.9%). Source: the Day 6 scoreboard in [`RESEARCH_LOG.md`](RESEARCH_LOG.md). The evaluation script printed these scores to the console and they were recorded in the log; the console output itself was not saved, so there is no separate results file for this table. The inputs are committed, so it can be re-run (see below).
 
 | Codebase | Language | Functions | Fusion only | + Rerank |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ Written by [Devanshu Chicholikar](https://www.devanshuchicholikar.com).
 | Requests | Python | 230 | 84% | 88% |
 | Flask | Python | 356 | 60% | 72% |
 
-**The reranker's contribution, isolated.** A 98-run ablation (14 configurations across 7 codebases, using the plain-English query sets where they exist) puts the full system at 92.1% and the same system without reranking at 83.7%: **+8.4 points**. Summary embeddings alone scored 84.1%, code embeddings alone 78.1% and BM25 alone 68.7%. Source: the Day 7 ablation in `RESEARCH_LOG.md` and [`scripts/ablation_study.py`](scripts/ablation_study.py).
+**The reranker's contribution, isolated.** This is a separate, smaller test than the table above: 7 codebases and 212 queries, using the plain-English query sets where they exist. A 98-run ablation (14 configurations on each of the 7) puts the full system at 92.1% average Hit@1 and the same system without Voyage `rerank-2` at 83.7%: **+8.4 points**. Summary embeddings alone scored 84.1%, code embeddings alone 78.1% and BM25 alone 68.7%. Source: the Day 7 ablation in `RESEARCH_LOG.md` and [`scripts/ablation_study.py`](scripts/ablation_study.py).
 
 **Plain-English queries.** On 20 plain-English queries for Fiber, fusion found the right function first 80% of the time, and 85% with reranking (strict scoring).
 
